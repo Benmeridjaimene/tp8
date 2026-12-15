@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des personnes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Tableau des personnes -->
+    <table>
+
+        <!-- En-tête du tableau -->
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+
+        <!-- Corps du tableau -->
+        <tbody id="tablePersons">
+        </tbody>
+
+        <!-- Pied du tableau -->
+        <tfoot>
+            <tr class="information">
+                <td colspan="2" id="nombre"></td>
+                <td colspan="2" id="total"></td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+    <!-- Boutons des opérations -->
+    <div class="actions">
+
+        <a href="dataJson.php" class="console">
+            Console Tableau
+        </a>
+
+        <a href="formDelete.php" class="delete">
+            Supprimer
+        </a>
+
+        <a href="formUpdate.php" class="update">
+            Modifier
+        </a>
+
+        <a href="formAdd.php" class="add">
+            Ajouter
+        </a>
+
+    </div>
+
+    <script>
+
+        // Récupérer les données depuis le fichier PHP
+        fetch("lire.php")
+            .then(response => response.json())
+            .then(persons => {
+
+                // Récupérer le corps du tableau
+                let table = document.getElementById("tablePersons");
+
+                // Initialiser le total des points
+                let total = 0;
+
+                // Parcourir les personnes
+                persons.forEach(person => {
+
+                    // Créer une nouvelle ligne
+                    let row = document.createElement("tr");
+
+                    // Ajouter les données dans la ligne
+                    row.innerHTML = `
+                        <td>${person.id}</td>
+                        <td>${person.nom}</td>
+                        <td>${person.prenom}</td>
+                        <td>${person.points}</td>
+                    `;
+
+                    // Ajouter la ligne au tableau
+                    table.appendChild(row);
+
+                    // Calculer le total des points
+                    total += Number(person.points);
+
+                });
+
+                // Afficher le nombre de lignes
+                document.getElementById("nombre").textContent =
+                    persons.length + " ligne(s)";
+
+                // Afficher le total des points
+                document.getElementById("total").textContent =
+                    "Total point(s) = " + total;
+
+            })
+            .catch(error => {
+                console.error("Erreur :", error);
+            });
+
+    </script>
+
+</body>
+</html>
